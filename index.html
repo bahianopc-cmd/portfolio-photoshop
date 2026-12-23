@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arthur Pereira — Portfólio de Artes no Photoshop</title>
+<meta name="description" content="Portfólio de artes e estudos de Adobe Photoshop de Arthur Pereira — publicidade, social media, design gráfico e vídeo em Montes Claros/MG.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#0e0e10;--card:#17171b;--text:#f4f1ec;--muted:#a8a29e;--accent:#8e1f2f;--accent2:#c93a4e;--line:#26262c}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+  header{padding:72px 24px 40px;text-align:center;max-width:900px;margin:0 auto}
+  .kicker{letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:var(--accent2);font-weight:700}
+  h1{font-size:clamp(40px,8vw,72px);line-height:1.05;margin:16px 0 12px;font-weight:800}
+  .sub{color:var(--muted);font-size:clamp(16px,2.5vw,20px);max-width:640px;margin:0 auto}
+  .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .tags span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:14px}
+  main{max-width:1100px;margin:0 auto;padding:24px 24px 72px}
+  h2{font-size:28px;margin:32px 0 6px}
+  .hint{color:var(--muted);margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+  figure{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  figure img{width:100%;display:block;cursor:zoom-in;aspect-ratio:4/5;object-fit:cover}
+  figcaption{padding:20px 22px 24px}
+  .num{color:var(--accent2);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+  figcaption h3{font-size:24px;margin:6px 0 8px}
+  figcaption p{color:var(--muted);font-size:15px}
+  .sobre{margin-top:64px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px}
+  .sobre p{color:var(--muted);max-width:760px}
+  .cta{display:inline-block;margin-top:24px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px}
+  .cta:hover{background:var(--accent2)}
+  footer{text-align:center;color:var(--muted);padding:32px 24px 48px;border-top:1px solid var(--line);font-size:14px}
+  #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:10;cursor:zoom-out;padding:20px}
+  #lightbox img{max-width:100%;max-height:100%;border-radius:12px}
+  #lightbox.open{display:flex}
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Portfólio · Adobe Photoshop</p>
+  <h1>Arthur Pereira</h1>
+  <p class="sub">Publicidade e Marketing Digital — iniciando na área, aprendendo por conta própria e praticando em projetos reais. Montes Claros/MG, atendimento remoto.</p>
+  <div class="tags">
+    <span>Social Media</span><span>Design Gráfico</span><span>Produção de Vídeo</span><span>Edição de Vídeo</span><span>Web Design</span>
+  </div>
+</header>
+<main>
+  <h2>Artes</h2>
+  <p class="hint">Estudos numerados em sequência — clique numa arte para ampliar. Novas artes entram aqui automaticamente.</p>
+  <div class="grid" id="grid"></div>
+
+  <section class="sobre">
+    <h2 style="margin-top:0">Sobre</h2>
+    <p>Sou o Arthur Pereira, de Montes Claros/MG. Estou iniciando em publicidade e marketing digital, aprendendo por conta própria e buscando meus primeiros projetos freelance. Este portfólio reúne minhas artes de Photoshop — cada novo estudo entra aqui seguindo a numeração.</p>
+    <a class="cta" href="https://www.linkedin.com/in/arthur-pereira-24597a307" target="_blank" rel="noopener">Falar comigo no LinkedIn</a>
+  </section>
+</main>
+<footer>Arthur Pereira · Montes Claros/MG · Portfólio de artes no Photoshop</footer>
+<div id="lightbox" onclick="this.classList.remove('open')"><img alt="Arte ampliada"></div>
+<script>
+  // As artes são carregadas automaticamente da pasta artes/ do repositório.
+  // Para adicionar uma arte nova, basta enviar a imagem para a pasta artes/
+  // no GitHub (Add file > Upload files) com nome no padrão:
+  //   estudo-03-nome-da-arte.jpg
+  // Ela aparece aqui sozinha, na ordem do número. Nenhum código precisa mudar.
+  var DESCRICOES = {
+    'estudo-01-culto-da-virada.jpg': 'Arte para evento em preto e branco: coroa de espinhos em destaque, tipografia condensada em camadas e textura suave ao fundo.',
+    'estudo-02-porsche-gt3.jpg': 'Composição automotiva monocromática em azul: recorte do carro sobre tipografia gigante, com dados de performance em destaque.'
+  };
+  var FALLBACK = ['estudo-01-culto-da-virada.jpg', 'estudo-02-porsche-gt3.jpg'];
+
+  function tituloDoArquivo(nome) {
+    var base = nome.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+    var m = base.match(/^estudo (\d+)\s*(.*)$/i);
+    if (m) {
+      var resto = m[2].replace(/\b\w/g, function(c){ return c.toUpperCase(); })
+                      .replace(/\b(Da|De|Do|Das|Dos|E)\b/g, function(c){ return c.toLowerCase(); })
+                      .replace(/\bGt3\b/i, 'GT3');
+      return { num: 'Estudo ' + m[1], titulo: resto || 'Sem título' };
+    }
+    return { num: 'Arte', titulo: base.replace(/\b\w/g, function(c){ return c.toUpperCase(); }) };
+  }
+
+  function mostrar(nomes) {
+    var grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    nomes.sort().forEach(function(nome) {
+      var info = tituloDoArquivo(nome);
+      var fig = document.createElement('figure');
+      var img = document.createElement('img');
+      img.src = 'artes/' + nome;
+      img.alt = info.num + ' — ' + info.titulo;
+      img.loading = 'lazy';
+      img.addEventListener('click', function() {
+        var lb = document.getElementById('lightbox');
+        lb.querySelector('img').src = img.src;
+        lb.classList.add('open');
+      });
+      var cap = document.createElement('figcaption');
+      var desc = DESCRICOES[nome] || 'Arte criada no Adobe Photoshop.';
+      cap.innerHTML = '<p class="num"></p><h3></h3><p></p>';
+      cap.querySelector('.num').textContent = info.num;
+      cap.querySelector('h3').textContent = info.titulo;
+      cap.querySelectorAll('p')[1].textContent = desc;
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+  }
+
+  fetch('https://api.github.com/repos/bahianopc-cmd/portfolio-photoshop/contents/artes')
+    .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(itens) {
+      var nomes = itens
+        .filter(function(i) { return i.type === 'file' && /\.(jpe?g|png|webp)$/i.test(i.name); })
+        .map(function(i) { return i.name; });
+      mostrar(nomes.length ? nomes : FALLBACK);
+    })
+    .catch(function() { mostrar(FALLBACK); });
+</script>
+</body>
+</html>
